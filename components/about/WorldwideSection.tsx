@@ -15,7 +15,7 @@ export const EN_WORLDWIDE = {
   subtitle: "Our pumps are in service in these countries and more. A few recent jobs:",
   more: "and more",
   readCase: "Read the case",
-  countries: ["Dubai, UAE", "Vietnam", "Thailand", "Cyprus", "Chile", "Brazil", "Portugal"],
+  countries: ["Dubai, UAE", "Vietnam", "Thailand", "Cyprus", "Chile", "Brazil", "Portugal", "Egypt"],
   cases: [
     {
       place: "Dubai, UAE",
@@ -33,6 +33,13 @@ export const EN_WORLDWIDE = {
       place: "Cyprus",
       text: "Haquan GNWQ cutter pumps discharge wastewater on a ship and at a farm.",
       slug: "60hz-special-voltage-sewage-pumps",
+    },
+    {
+      // Egyptian customer order: four GNWQ cutting pumps plus matching spare parts
+      // for livestock waste and wastewater discharge. Details are in the linked post.
+      place: "Egypt",
+      text: "Four GNWQ cutting submersible pumps with spare parts for livestock waste and wastewater discharge.",
+      slug: "cutting-sewage-pumps-livestock-waste-egypt-case",
     },
   ],
 };
@@ -56,7 +63,7 @@ export function WorldwideSection({ T = EN_WORLDWIDE, hrefBase = "" }: { T?: Worl
           ))}
           <li className="inline-flex items-center px-2 py-2 text-sm text-slate-500">{T.more}</li>
         </ul>
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {T.cases.map((c, i) => (
             <Reveal key={c.slug} index={i} className="h-full">
               <Link
