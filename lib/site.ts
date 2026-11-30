@@ -31,6 +31,7 @@ export const company = {
     youtube: "https://www.youtube.com/@HaquanPump",
     facebook: "https://www.facebook.com/HaquanPump",
     x: "https://x.com/HaquanPump",
+    pinterest: "https://www.pinterest.com/haquanpump/",
     whatsapp: "https://wa.me/8615000577161",
   },
 } as const;
