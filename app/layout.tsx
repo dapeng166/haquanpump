@@ -68,6 +68,8 @@ export const metadata: Metadata = {
   verification: {
     google: "8tRFB2QF-m6vSDXQUkxA4seKvaRQAq8ZW7MkyMKTFFk",
     yandex: "d1c9fc88e915ea7b",
+    // Pinterest domain verification (renders <meta name="p:domain_verify">).
+    other: { "p:domain_verify": "b143a46e82793182381a6b64714e3738" },
   },
 };
 
