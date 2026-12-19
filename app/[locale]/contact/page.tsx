@@ -8,6 +8,7 @@ import { getSitePage, acfStr } from "@/lib/wordpress";
 import { Container, Section } from "@/components/ui/Primitives";
 import { Reveal } from "@/components/ui/Reveal";
 import { WhatsappIcon } from "@/components/ui/WhatsappIcon";
+import { PinterestIcon } from "@/components/ui/PinterestIcon";
 import { XIcon } from "@/components/ui/XIcon";
 import { InquiryForm, type InquiryFormLabels } from "@/components/contact/InquiryForm";
 import { isIndexableLocale, dirForLocale } from "@/lib/i18n/config";
@@ -26,6 +27,7 @@ const socials = [
   { href: company.social.youtube, icon: Youtube, label: "YouTube", brand: "#FF0000" },
   { href: company.social.facebook, icon: Facebook, label: "Facebook", brand: "#1877F2" },
   { href: company.social.x, icon: XIcon, label: "X", brand: "#000000" },
+  { href: company.social.pinterest, icon: PinterestIcon, label: "Pinterest", brand: "#E60023" },
   { href: company.social.whatsapp, icon: WhatsappIcon, label: "WhatsApp", brand: "#25D366" },
 ];
 
