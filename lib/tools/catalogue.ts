@@ -95,6 +95,27 @@ export function openingMatches(list: ToolProduct[]): ToolProduct[] {
 }
 
 /**
+ * The single-diameter page of a series (slug "300mm-…") that covers the duty
+ * point, preferring the one closest to the suggested outlet size `dn`.
+ */
+export function matchSizePage(
+  list: ToolProduct[],
+  seriesSlug: string,
+  q: number,
+  h: number,
+  dn: number,
+): { product: ToolProduct; size: number } | null {
+  let found: { product: ToolProduct; size: number } | null = null;
+  for (const p of list) {
+    const size = Number(/^(\d+)mm-/.exec(p.slug)?.[1]);
+    if (!size || p.seriesSlug !== seriesSlug) continue;
+    if (q < p.flow[0] || q > p.flow[1] || h < p.head[0] || h > p.head[1]) continue;
+    if (!found || Math.abs(size - dn) < Math.abs(found.size - dn)) found = { product: p, size };
+  }
+  return found;
+}
+
+/**
  * Catalogue entries for a duty point: single-model products close to it first
  * (a pump runs along its curve, so a model rated a little off the duty point
  * still fits), then at most one range entry per series that covers it, so a

@@ -24,7 +24,7 @@ import {
   DRIVE_LABELS,
 } from "@/lib/tools/series";
 import { seriesHref } from "@/lib/wilden";
-import { matchProducts, DEFAULT_DUTY, type ToolProduct } from "@/lib/tools/catalogue";
+import { matchProducts, matchSizePage, DEFAULT_DUTY, type ToolProduct } from "@/lib/tools/catalogue";
 import { fill, ltr, type SelectorUi } from "@/lib/tools/strings";
 import { Field, NumberInput, Select } from "./FormBits";
 import { CatalogueMatches } from "./CatalogueMatches";
@@ -307,6 +307,7 @@ export function PumpSelector({
             {matches.map(({ s }, i) => {
               const c = power && outlet && s.drive === "electric" ? code(s, outlet.best, q, h, power.motor) : null;
               const st = seriesText(s);
+              const page = i === 0 && outlet ? matchSizePage(catalogue, s.slug, q, h, outlet.best) : null;
               return (
                 <article key={s.slug} className="glass-card p-6">
                   <div className="flex flex-wrap items-start justify-between gap-3">
@@ -341,13 +342,21 @@ export function PumpSelector({
                       </li>
                     ))}
                   </ul>
-                  <Link
-                    href={seriesHref(s.slug, hrefBase)}
-                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-600 hover:text-accent-700"
-                  >
-                    {fill(t.viewSeries, { series: st.short })}
-                    <ArrowRight className="h-4 w-4 rtl-flip" aria-hidden />
-                  </Link>
+                  <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    {page ? (
+                      <Link href={`${hrefBase}/products/${page.product.slug}`} className="btn-primary">
+                        {fill(t.viewSize, { size: String(page.size) })}
+                        <ArrowRight className="h-4 w-4 rtl-flip" aria-hidden />
+                      </Link>
+                    ) : null}
+                    <Link
+                      href={seriesHref(s.slug, hrefBase)}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-600 hover:text-accent-700"
+                    >
+                      {fill(t.viewSeries, { series: st.short })}
+                      <ArrowRight className="h-4 w-4 rtl-flip" aria-hidden />
+                    </Link>
+                  </div>
                 </article>
               );
             })}

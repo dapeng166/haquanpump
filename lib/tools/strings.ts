@@ -212,6 +212,7 @@ export const TOOLS_EN = {
       seriesRange: "Series range: {flow}, {head}",
       exampleModel: "Example model",
       viewSeries: "View {series} pumps",
+      viewSize: "View the {size} mm pump",
       quoteText: "Send us these figures and our engineers will confirm the exact model, curve and price.",
       getQuote: "Get a quote",
       catalogueTitle: "Matching pumps in our catalogue",
